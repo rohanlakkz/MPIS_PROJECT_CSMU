@@ -1,0 +1,15 @@
+scikit-learn>=1.3.0
+pandas>=2.1.0
+numpy>=1.26.0,<2
+protobuf>=4.25.3,<5
+pillow
+streamlit<1.50
+jinja2
+opencv-python
+sqlmodel
+mediapipe
+streamlit-authenticator==0.4.2
+folium
+streamlit-folium
+streamlit-mic-recorder
+SpeechRecognition
