@@ -195,76 +195,76 @@ elif st.session_state["login_status"]:
 
     st.write("---")
     
-# ── CSV Missing Person Dataset ───────────────────────────────────────────
-st.subheader("📋 Missing Person Records")
+    # ── CSV Missing Person Dataset ───────────────────────────────────────────
+    st.subheader("📋 Missing Person Records")
 
-CSV_PATH = (
-    Path(__file__).resolve().parent.parent
-    / "data"
-    / "Missing person data - Sheet1.csv"
-)
+    CSV_PATH = (
+        Path(__file__).resolve().parent.parent
+        / "data"
+        / "Missing person data - Sheet1.csv"
+    )
 
-if CSV_PATH.exists():
-    try:
-        csv_df = pd.read_csv(CSV_PATH)
-        csv_df.columns = csv_df.columns.astype(str).str.strip()
-        csv_df = csv_df.fillna("")
+    if CSV_PATH.exists():
+        try:
+            csv_df = pd.read_csv(CSV_PATH)
+            csv_df.columns = csv_df.columns.astype(str).str.strip()
+            csv_df = csv_df.fillna("")
 
-        # Search by person name
-        if search_name:
-            csv_df = csv_df[
-                csv_df["name"].str.contains(
-                    search_name, case=False, na=False
+            # Search by person name
+            if search_name:
+                csv_df = csv_df[
+                    csv_df["name"].str.contains(
+                        search_name, case=False, na=False
+                    )
+                ]
+
+            # Filter by missing date
+            if date_filter:
+                parsed_dates = pd.to_datetime(
+                    csv_df["missing_date"],
+                    errors="coerce",
+                    dayfirst=True
                 )
-            ]
+                csv_df = csv_df[
+                    parsed_dates.dt.date >= date_filter
+                ]
 
-        # Filter by missing date
-        if date_filter:
-            parsed_dates = pd.to_datetime(
-                csv_df["missing_date"],
-                errors="coerce",
-                dayfirst=True
-            )
-            csv_df = csv_df[
-                parsed_dates.dt.date >= date_filter
-            ]
+            st.caption(f"Showing {len(csv_df)} missing-person records")
 
-        st.caption(f"Showing {len(csv_df)} missing-person records")
+            if csv_df.empty:
+                st.info("No matching records found.")
+            else:
+                for _, person in csv_df.iterrows():
+                    person_name = person.get("name", "Unknown")
+                    person_id = person.get("person_id", "N/A")
 
-        if csv_df.empty:
-            st.info("No matching records found.")
-        else:
-            for _, person in csv_df.iterrows():
-                person_name = person.get("name", "Unknown")
-                person_id = person.get("person_id", "N/A")
+                    with st.expander(f"{person_name} | {person_id}"):
+                        image_col, details_col = st.columns([1, 2])
 
-                with st.expander(f"{person_name} | {person_id}"):
-                    image_col, details_col = st.columns([1, 2])
+                        image_url = str(person.get("image link", "")).strip()
 
-                    image_url = str(person.get("image link", "")).strip()
+                        if image_url.startswith(("https://", "http://")):
+                            image_col.image(image_url, width=180)
+                        else:
+                            image_col.info("📷 Photograph unavailable")
 
-                    if image_url.startswith(("https://", "http://")):
-                        image_col.image(image_url, width=180)
-                    else:
-                        image_col.info("📷 Photograph unavailable")
+                        details_col.write(f"**Age:** {person.get('age_at_missing', 'N/A')}")
+                        details_col.write(f"**Gender:** {person.get('gender', 'N/A')}")
+                        details_col.write(f"**State:** {person.get('state', 'N/A')}")
+                        details_col.write(f"**District:** {person.get('district_city', 'N/A')}")
+                        details_col.write(f"**Missing Date:** {person.get('missing_date', 'N/A')}")
+                        details_col.write(f"**Last Location:** {person.get('missing_location', 'N/A')}")
+                        details_col.write(f"**Police Station:** {person.get('police_station', 'N/A')}")
+                        details_col.write(f"**Height:** {person.get('height_original', 'N/A')}")
+                        details_col.write(f"**Clothing:** {person.get('clothing_description', 'N/A')}")
+                        details_col.write(f"**Identifying Marks:** {person.get('identifying_marks', 'N/A')}")
 
-                    details_col.write(f"**Age:** {person.get('age_at_missing', 'N/A')}")
-                    details_col.write(f"**Gender:** {person.get('gender', 'N/A')}")
-                    details_col.write(f"**State:** {person.get('state', 'N/A')}")
-                    details_col.write(f"**District:** {person.get('district_city', 'N/A')}")
-                    details_col.write(f"**Missing Date:** {person.get('missing_date', 'N/A')}")
-                    details_col.write(f"**Last Location:** {person.get('missing_location', 'N/A')}")
-                    details_col.write(f"**Police Station:** {person.get('police_station', 'N/A')}")
-                    details_col.write(f"**Height:** {person.get('height_original', 'N/A')}")
-                    details_col.write(f"**Clothing:** {person.get('clothing_description', 'N/A')}")
-                    details_col.write(f"**Identifying Marks:** {person.get('identifying_marks', 'N/A')}")
+        except Exception as e:
+            st.error(f"Could not load CSV dataset: {e}")
+    else:
+        st.warning(f"CSV file not found: {CSV_PATH}")
 
-    except Exception as e:
-        st.error(f"Could not load CSV dataset: {e}")
-else:
-    st.warning(f"CSV file not found: {CSV_PATH}")
-
-st.write("---")
+    st.write("---")
 
 
 
