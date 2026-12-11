@@ -8,7 +8,7 @@ credentials:
       city: Mumbai
       area: Bandra
       role: Admin
-      password: '$2b$12$rKarwj.MuuYFSGAw0FpQT.wJ8HkwQxTCAo.Lk0.rGgZSZ/jLqXPOm' 
+      password: '$2a$12$CLF35ezz0hZAbNzZMO6pQuj2vuHB4uKbouGFLFEDYhNJyNxJ66n7S'
     RohanOFF1:
       email: Lakkampallirohan@gmail.com
       name: ROHAN LAKKAMPALLI
