@@ -198,11 +198,12 @@ elif st.session_state["login_status"]:
     # ── CSV Missing Person Dataset ───────────────────────────────────────────
     st.subheader("📋 Missing Person Records")
 
-    CSV_PATH = (
-        Path(__file__).resolve().parent.parent
-        / "data"
-        / "Missing person data - Sheet1.csv"
-    )
+   
+CSV_PATH = (
+    Path(__file__).resolve().parent.parent
+    / "Missing person data - Sheet1.csv"
+)
+
 
     if CSV_PATH.exists():
         try:
