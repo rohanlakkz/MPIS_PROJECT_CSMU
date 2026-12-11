@@ -198,14 +198,14 @@ elif st.session_state["login_status"]:
     # ── CSV Missing Person Dataset ───────────────────────────────────────────
     st.subheader("📋 Missing Person Records")
 
-   
-CSV_PATH = (
-    Path(__file__).resolve().parent.parent
-    / "Missing person data - Sheet1.csv"
-)
+    REPO_ROOT = Path(__file__).resolve().parent.parent
+    CSV_CANDIDATES = [
+        REPO_ROOT / "data" / "Missing person data - Sheet1.csv",
+        REPO_ROOT / "Missing person data - Sheet1.csv",
+    ]
+    CSV_PATH = next((path for path in CSV_CANDIDATES if path.is_file()), None)
 
-
-    if CSV_PATH.exists():
+    if CSV_PATH is not None:
         try:
             csv_df = pd.read_csv(CSV_PATH)
             csv_df.columns = csv_df.columns.astype(str).str.strip()
@@ -263,7 +263,10 @@ CSV_PATH = (
         except Exception as e:
             st.error(f"Could not load CSV dataset: {e}")
     else:
-        st.warning(f"CSV file not found: {CSV_PATH}")
+        st.warning(
+            "CSV file not found. Checked: "
+            + " and ".join(str(path) for path in CSV_CANDIDATES)
+        )
 
     st.write("---")
 
