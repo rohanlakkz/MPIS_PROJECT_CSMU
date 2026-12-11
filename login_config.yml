@@ -15,7 +15,7 @@ credentials:
       city: Mumbai
       area: Goregaon West Police Station
       role: Officer
-      password: '$2b$12$oUBihEFQGH/TW9slTJzr.eZO1jrrwaqZPaB1okGzpKf4j9orHJE9C' 
+      password: '$2a$12$CLF35ezz0hZAbNzZMO6pQuj2vuHB4uKbouGFLFEDYhNJyNxJ66n7S'
     ShivaOFF2:
       email: shivakumarchikattla@gmail.com
       name: SHIVAKUMAR CHIKATTLA
