@@ -9,7 +9,8 @@ credentials:
       area: Bandra
       role: Admin
       password:
-'$2a$12$.hKM5Vu87cgt8UpNmQLIm.iW36/GcpSlltvHucCblBngyaKUFYHG.'
+'$2a$12$.hKM5Vu87cgt8UpNmQLIm.iW36/GcpSlltvHucCblBngyaKUFYHG.
+'
     RohanOFF1:
       email: Lakkampallirohan@gmail.com
       name: ROHAN LAKKAMPALLI
