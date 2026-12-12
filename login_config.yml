@@ -1,4 +1,4 @@
-# https://blog.streamlit.io/streamlit-authenticator-part-1-adding-an-authentication-component-to-your-app/
+7# https://blog.streamlit.io/streamlit-authenticator-part-1-adding-an-authentication-component-to-your-app/
 
 credentials:
   usernames:
@@ -8,7 +8,8 @@ credentials:
       city: Mumbai
       area: Bandra
       role: Admin
-      password: '$2a$12$CLF35ezz0hZAbNzZMO6pQuj2vuHB4uKbouGFLFEDYhNJyNxJ66n7S'
+      password:
+'$2a$12$.hKM5Vu87cgt8UpNmQLIm.iW36/GcpSlltvHucCblBngyaKUFYHG.'
     RohanOFF1:
       email: Lakkampallirohan@gmail.com
       name: ROHAN LAKKAMPALLI
